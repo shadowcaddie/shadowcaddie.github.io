@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Get ShadowCaddie</title>
+<meta name="description" content="Get ShadowCaddie, the golf swing app for iPhone, iPad and Android.">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" href="icon-180.png">
+<link rel="stylesheet" href="site.css">
+<style>
+body{margin:0;background-color:#1E4A2A}
+.get{max-width:430px;margin:0 auto;padding:44px 22px 60px;text-align:center;color:#FFFDF5}
+.get img{width:132px;height:132px;border-radius:30px}
+.get h1{margin:22px 0 8px}
+.get p{margin:0 0 26px;font-size:19px;line-height:1.4}
+.get .store{display:block;margin:0 0 14px;padding:19px 18px;border-radius:16px;font-size:20px;font-weight:700;text-decoration:none;background:#FFFDF5;color:#0B2440}
+.get .soon{background:#0B2440;color:#FFFDF5;border:2px solid #4FA35C}
+.get .home{color:#FFFDF5}
+</style>
+</head>
+<body>
+<main class="get">
+<img src="icon-512.png" alt="ShadowCaddie app icon">
+<h1>Fix your swing.</h1>
+<p id="say">Prop up your phone, hit balls, and get one thing to fix.</p>
+<div id="ios" class="store soon">Coming soon to iPhone and iPad</div>
+<div id="android" class="store soon">Coming soon to Android</div>
+<p><a class="home" href="./">About ShadowCaddie</a></p>
+</main>
+<script>
+// Change false to true on the day each store goes live. Nothing else needs to change.
+var STORES = {
+  ios: { live: false, name: 'Get it on the App Store', url: 'https://apps.apple.com/app/id6851008736' },
+  android: { live: false, name: 'Get it on Google Play', url: 'https://play.google.com/store/apps/details?id=com.shadowcaddie.app' }
+};
+var ua = navigator.userAgent;
+// iPads can say they are Macs, but only iPads have a touch screen.
+var phone = /Android/i.test(ua) ? 'android' : /iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 0) ? 'ios' : '';
+Object.keys(STORES).forEach(function (k) {
+  var s = STORES[k], box = document.getElementById(k);
+  if (s.live) { var a = document.createElement('a'); a.id = k; a.className = 'store'; a.href = s.url; a.textContent = s.name; box.replaceWith(a); }
+});
+// Show this phone's own store first, then go straight there when it's live.
+if (phone) {
+  var mine = document.getElementById(phone), first = document.getElementById('ios');
+  if (mine !== first) first.before(mine);
+  if (STORES[phone].live) location.replace(STORES[phone].url);
+}
+</script>
+</body>
+</html>
